@@ -1,0 +1,32 @@
+config-version: 2
+
+name: "jaffle_shop"
+version: "0.1.0"
+
+# Needs dbt 2.0.12 or later.
+require-dbt-version: [">=2.0.12"]
+
+profile: advent_of_dbt
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["data-tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  jaffle_shop:
+    +schema: raw
+
+models:
+  jaffle_shop:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
