@@ -24,9 +24,11 @@ clean-targets:
 seeds:
   jaffle_shop:
     +schema: raw
+    +static_analysis: strict
 
 models:
   jaffle_shop:
+    +static_analysis: strict
     staging:
       +materialized: view
     marts:

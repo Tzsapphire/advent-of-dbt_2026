@@ -1,5 +1,4 @@
 -- The Old Toastmaster's crumb report.
--- Copy this file into models/marts/ to add it to the project.
 
 with notes as (
 
@@ -11,7 +10,7 @@ crumbs as (
 
     select
         recipe_step,
-        golden_crums,
+        golden_crumbs,
         note
     from notes
 
