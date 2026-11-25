@@ -1,0 +1,38 @@
+models:
+  - name: promo_orders
+    description: |
+      Every order, with the discount it got. A promo gives `discount_pct` off every order placed from
+      its `starts_on` date to its `ends_on` date, **both days included**. Orders placed outside every
+      promo pay full price, so their discount is 0. Promos never overlap.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+      - name: ordered_on
+        data_tests:
+          - not_null
+      - name: subtotal_cents
+        data_tests:
+          - not_null
+      - name: discount_cents
+        data_tests:
+          - not_null
+      - name: total_after_promo_cents
+        data_tests:
+          - not_null
+
+unit_tests:
+  - name: first_day_of_a_promo_gets_the_discount
+    description: "An order placed on the first day of a promo gets the promo's discount."
+    model: promo_orders
+    given:
+      - input: ref('orders')
+        rows:
+          - {order_id: 'a', ordered_at: '2025-12-14', subtotal_cents: 400}
+      - input: ref('holiday_promos')
+        rows:
+          - {promo_name: 'Twelve Days of Jaffles', starts_on: '2025-12-14', ends_on: '2025-12-25', discount_pct: 20}
+    expect:
+      rows:
+        - {order_id: 'a', discount_cents: 80, total_after_promo_cents: 320}
