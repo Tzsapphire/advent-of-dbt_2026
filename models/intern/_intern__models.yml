@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: intern_big_orders
+    config:
+      meta:
+        owner: jairko
+  - name: intern_item_counts
+    config:
+      meta:
+        owner: jairko
+  - name: intern_menu_prices
+    config:
+      meta:
+        owner: jairko
+  - name: intern_repeat_customers
+    config:
+      meta:
+        owner: jairko
+  - name: intern_store_summary
+    config:
+      meta:
+        owner: jairko
+  - name: intern_supply_costs
+    config:
+      meta:
+        owner: jairko
+  - name: intern_top_customers
+    config:
+      meta:
+        owner: jairko

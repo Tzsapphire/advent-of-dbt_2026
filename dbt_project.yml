@@ -15,6 +15,7 @@ test-paths: ["data-tests"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
+check-paths: ["checks"]
 
 target-path: "target"
 clean-targets:
@@ -31,5 +32,13 @@ models:
     +static_analysis: strict
     staging:
       +materialized: view
+      +meta:
+        owner: jairko
     marts:
       +materialized: table
+      +meta:
+        owner: jairko
+
+# dbt checks read the information schema; this is the version they are written against.
+info_schema:
+  version: 1
