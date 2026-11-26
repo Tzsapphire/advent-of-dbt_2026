@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_supplier_ledger
+    description: "The supplier ledger, one row per jaffle, with the SKU renamed to product_id."
+    columns:
+      - name: product_id
+        description: The jaffle's SKU.
+        data_tests:
+          - unique
+          - not_null

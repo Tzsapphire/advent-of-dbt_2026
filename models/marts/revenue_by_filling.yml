@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: revenue_by_filling
+    description: "What each jaffle filling earned, and where the filling comes from. One row per jaffle."
+    columns:
+      - name: product_id
+        description: The jaffle's SKU.
+        data_tests:
+          - unique
+          - not_null
+      - name: filling
+        description: What is inside the jaffle.
+      - name: filling_origin
+        description: The city the filling is delivered from, as written in the supplier ledger.
+      - name: items_sold
+        description: How many of this jaffle have been sold.
+      - name: revenue
+        description: Money taken for this jaffle, in dollars.
