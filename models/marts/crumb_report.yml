@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: crumb_report
+    description: "The Old Toastmaster's recipe notes, with the golden crumbs each step is worth. One row per recipe step."
+    columns:
+      - name: recipe_step
+        description: The step in the recipe.
+        data_tests:
+          - unique
+          - not_null

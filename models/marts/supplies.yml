@@ -6,6 +6,9 @@ models:
       enabled: true
     columns:
       - name: supply_uuid
+        data_tests:
+          - unique
+          - not_null
         entity:
           type: primary
           name: supply

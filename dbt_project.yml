@@ -45,3 +45,17 @@ models:
 # dbt checks read the information schema; this is the version they are written against.
 info_schema:
   version: 1
+
+vars:
+  # Greisse's rulings: the intern's folder is being retired, so it is not inspected.
+  exclude_paths_from_project: ["models/intern/"]
+
+checks:
+  dbt_project_evaluator:
+    # This shop keeps plain names and a flat layout, so the structure rules do not apply.
+    structure:
+      +enabled: false
+    testing:
+      # The sources are seed files, which never get fresher.
+      fct_sources_without_freshness:
+        +enabled: false
