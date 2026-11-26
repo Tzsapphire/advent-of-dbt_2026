@@ -34,6 +34,9 @@ models:
       +materialized: view
       +meta:
         owner: jairko
+    intern:
+      +meta:
+        owner: jairko
     marts:
       +materialized: table
       +meta:
