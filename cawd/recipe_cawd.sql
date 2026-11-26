@@ -1,0 +1,3 @@
+-- The Golden Jaffle can only be toasted on a golden day.
+--
+-- (torn here. The other half of the card went south, with the data.)
