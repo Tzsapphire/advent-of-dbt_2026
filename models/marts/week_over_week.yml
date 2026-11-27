@@ -1,0 +1,22 @@
+metrics:
+  - name: revenue_vs_last_week
+    description: How much more revenue a day made than the same day one week earlier.
+    label: Revenue vs last week
+    type: derived
+    expr: revenue - revenue_last_week
+    input_metrics:
+      - name: revenue
+      - name: revenue
+        offset_window: 1 week
+        alias: revenue_last_week
+
+saved_queries:
+  - name: week_over_week
+    description: Daily revenue, and how it compares with the same day one week earlier.
+    label: Week over week
+    query_params:
+      metrics:
+        - revenue
+        - revenue_vs_last_week
+      group_by:
+        - TimeDimension('metric_time', 'day')
