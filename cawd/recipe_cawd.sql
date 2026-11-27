@@ -1,3 +1,8 @@
 -- The Golden Jaffle can only be toasted on a golden day.
 --
+-- (in pencil, in the margin)
+--   25/12: count the till. It is never a golden day.
+--   A golden day is the day with the biggest rise
+--   over the same day one week before.
+--
 -- (torn here. The other half of the card went south, with the data.)
