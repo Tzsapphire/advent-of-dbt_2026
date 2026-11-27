@@ -1,5 +1,3 @@
-{{ config(catalog_name='vieux_port', schema='philly') }}
-
 with
 
 shipped as (

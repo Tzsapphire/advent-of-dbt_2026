@@ -2,7 +2,7 @@ with
 
 source as (
 
-    select * from {{ source('marseille', 'shipments') }}
+    select * from {{ ref('marseille_shipments') }}
 
 ),
 

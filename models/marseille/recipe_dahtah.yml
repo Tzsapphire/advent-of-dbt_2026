@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: recipe_dahtah
+    description: "El-hayass's half of the Golden Jaffle recipe card: the number on each line."
+    config:
+      group: marseille
+      # Mine. Nobody else reads it.
+      access: private
+    columns:
+      - name: line_number
+        description: The line of the card.
+        data_tests:
+          - unique
+          - not_null
+      - name: amount
+        description: The number on the line.

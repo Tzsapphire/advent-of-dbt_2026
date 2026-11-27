@@ -45,6 +45,10 @@ models:
       +materialized: table
       +meta:
         owner: el-hayass
+    philly:
+      +materialized: table
+      +meta:
+        owner: greisse
 
 # dbt checks read the information schema; this is the version they are written against.
 info_schema:

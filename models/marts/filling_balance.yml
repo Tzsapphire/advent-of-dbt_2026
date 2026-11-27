@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: filling_balance
-    description: "For each month and filling, what Marseille shipped and what Philly sold. Written to the Iceberg lake."
+    description: "For each month and filling, what Marseille shipped and what Philly sold."
     columns:
       - name: shipment_id
         description: The month and the filling.

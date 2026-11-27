@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_shipments
-    description: "The fillings Marseille shipped to Philly, one row per month and filling, read from the Iceberg lake."
+    description: "The fillings Marseille shipped to Philly, one row per month and filling."
     columns:
       - name: shipment_id
         description: The month and the filling, for example 2025-09 nutella and banana.

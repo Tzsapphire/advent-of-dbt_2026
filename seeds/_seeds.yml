@@ -1,0 +1,22 @@
+version: 2
+
+seeds:
+  - name: marseille_shipments
+    description: El-hayass's shipments to Philly, copied from his lake onto a USB stick.
+    config:
+      column_types:
+        shipped_on: date
+        filling: varchar
+        portions: integer
+  - name: marseille_dahtah
+    description: "La dahtah, the right half of the recipe card: one number per line, copied from El-hayass's lake onto a USB stick."
+    config:
+      column_types:
+        line_number: integer
+        amount: varchar
+  - name: philly_cawd
+    description: "The cawd, the left half of the recipe card: the words of each line, with a gap (___) where the number goes."
+    config:
+      column_types:
+        line_number: integer
+        words: varchar

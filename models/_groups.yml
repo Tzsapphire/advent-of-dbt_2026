@@ -1,0 +1,12 @@
+version: 2
+
+# The two apprentices. Each keeps a half of the Golden Jaffle recipe card.
+groups:
+  - name: philly
+    owner:
+      name: Greisse
+      email: greisse@jaffle.shop
+  - name: marseille
+    owner:
+      name: El-hayass
+      email: el-hayass@cuisine-du-panier.fr

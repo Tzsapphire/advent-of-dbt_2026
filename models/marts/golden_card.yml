@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: golden_card
+    description: "The Golden Jaffle recipe card, both halves read together: one row per line."
+    columns:
+      - name: line_number
+        description: The line of the card.
+        data_tests:
+          - unique
+          - not_null
+      - name: line
+        description: The line, with its number in place.
