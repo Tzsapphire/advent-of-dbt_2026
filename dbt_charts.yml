@@ -1,0 +1,11 @@
+# dbt charts project configuration (https://docs.dbtcharts.com/)
+#
+# This file marks the root of the dbt charts project. It sits next to
+# dbt_project.yml, so boards need no connection settings: their SQL runs on the
+# connection of the dbt profile, and {{ ref('...') }} works as in a model.
+
+# `dct exposures` writes one dbt exposure per board, and dbt requires an owner.
+exposures:
+  owner:
+    name: Jairko
+    email: jairko@jaffle.shop

@@ -17,3 +17,4 @@ dbt_internal_packages/
 
 *.duckdb
 *.duckdb.wal
+renders/
