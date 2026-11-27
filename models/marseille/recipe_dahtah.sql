@@ -9,6 +9,7 @@ dahtah as (
 
 select
     line_number,
-    try_cast(amount as integer) as amount
+    -- "une" is French for one: El-hayass wrote that line in words.
+    cast(case amount when 'une' then '1' else amount end as integer) as amount
 
 from dahtah

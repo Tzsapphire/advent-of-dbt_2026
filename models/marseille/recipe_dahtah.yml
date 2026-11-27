@@ -5,13 +5,33 @@ models:
     description: "El-hayass's half of the Golden Jaffle recipe card: the number on each line."
     config:
       group: marseille
-      # Mine. Nobody else reads it.
-      access: private
+      access: public
+      contract:
+        enforced: true
     columns:
       - name: line_number
         description: The line of the card.
+        data_type: integer
+        constraints:
+          - type: not_null
         data_tests:
           - unique
           - not_null
       - name: amount
         description: The number on the line.
+        data_type: integer
+        constraints:
+          - type: not_null
+    latest_version: 1
+    versions:
+      - v: 1
+        defined_in: recipe_dahtah
+      - v: 2
+        columns:
+          - include: all
+            exclude: [amount]
+          - name: quantity
+            description: The number on the line, as a decimal.
+            data_type: decimal(4, 1)
+            constraints:
+              - type: not_null
