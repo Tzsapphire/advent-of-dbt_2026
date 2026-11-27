@@ -11,15 +11,12 @@ dough as (
 tally as (
 
     select
-        dough.order_item_id,
-        dough.ordered_at,
-        count(*) as items_so_far
+        order_item_id,
+        ordered_at,
+        -- a running count: every item up to this one's time, ties included
+        count(*) over (order by ordered_at) as items_so_far
 
     from dough
-    inner join dough as earlier
-        on earlier.ordered_at <= dough.ordered_at
-
-    group by 1, 2
 
 )
 
