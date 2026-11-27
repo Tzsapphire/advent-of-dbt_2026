@@ -22,7 +22,8 @@ models:
         data_type: integer
         constraints:
           - type: not_null
-    latest_version: 1
+    # El-hayass: version 2 is the one to use now.
+    latest_version: 2
     versions:
       - v: 1
         defined_in: recipe_dahtah

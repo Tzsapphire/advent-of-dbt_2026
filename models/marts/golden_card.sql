@@ -17,7 +17,8 @@ card as (
 
     select
         cawd.line_number,
-        replace(cawd.words, '___', cast(dahtah.quantity as varchar)) as line
+        -- Greisse: "2 slices, not 2.0 slices." The decimal only shows when it isn't .0
+        replace(cawd.words, '___', regexp_replace(cast(dahtah.quantity as varchar), '\.0$', '')) as line
 
     from cawd
     inner join dahtah on dahtah.line_number = cawd.line_number

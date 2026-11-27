@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: golden_jaffle
+    description: "The Golden Jaffle recipe, printed for the shop counter: a title line, then the card."
+    columns:
+      - name: line_number
+        description: The line of the recipe, 0 for the title.
+        data_tests:
+          - unique
+          - not_null
+      - name: line
+        description: The text of the line.
