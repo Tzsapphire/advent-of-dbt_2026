@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: oven_dough
+    description: "Every item sold in Philly, with its filling. One row per order item."
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+  - name: oven_fillings
+    description: "How many items of each filling Philly sold, per month."
+    columns:
+      - name: batch_id
+        data_tests: [unique, not_null]
+  - name: oven_tally
+    description: "For each item sold, how many items Philly had sold by then. One row per order item."
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
