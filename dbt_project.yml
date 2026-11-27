@@ -68,3 +68,7 @@ checks:
       # Public access is for models other projects build on (and it asks for contracts).
       fct_exposures_dependent_on_private_models:
         +enabled: false
+
+flags:
+  # dbt State lists the whole Iceberg schema before a build, which this catalog refuses.
+  manage_state: false

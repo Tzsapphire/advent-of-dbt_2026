@@ -6,3 +6,6 @@ advent_of_dbt:
       path: advent_of_dbt.duckdb
       schema: main
       threads: 4
+      settings:
+        # DuckDB can't write to a new Iceberg table while this is on ("Cannot reconstruct table")
+        iceberg_use_metadata_log: false
