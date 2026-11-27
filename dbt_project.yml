@@ -59,3 +59,8 @@ checks:
       # The sources are seed files, which never get fresher.
       fct_sources_without_freshness:
         +enabled: false
+    governance:
+      # The window board is the only thing reading these models, inside this one project.
+      # Public access is for models other projects build on (and it asks for contracts).
+      fct_exposures_dependent_on_private_models:
+        +enabled: false
