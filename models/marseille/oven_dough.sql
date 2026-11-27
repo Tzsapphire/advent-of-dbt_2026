@@ -20,7 +20,7 @@ items_with_fillings as (
         items.order_item_id,
         items.product_id,
         items.ordered_at,
-        fillings.filing
+        fillings.filling
 
     from items
     left join fillings on items.product_id = fillings.product_id
