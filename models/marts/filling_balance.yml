@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: filling_balance
+    description: "For each month and filling, what Marseille shipped and what Philly sold. Written to the Iceberg lake."
+    columns:
+      - name: shipment_id
+        description: The month and the filling.
+        data_tests:
+          - unique
+          - not_null
+      - name: portions_left
+        description: Portions shipped minus items sold. Below zero, Philly sold more than it received that month.
