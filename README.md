@@ -4,6 +4,8 @@ This repository documents my participation in the **Advent of dbt 2026**, a 12-d
 
 The objective is to explore dbt v2 features, strengthen my analytics engineering skills, and apply new concepts through practical, hands-on challenges.
 
+**Find the puzzles on the dbt Labs website:** [https://dbt-labs.github.io/advent-of-dbt/](https://dbt-labs.github.io/advent-of-dbt/).
+
 ## 🛠️ Tech Stack
 
 - dbt v2 (2.0.13 or later)
@@ -17,6 +19,16 @@ The objective is to explore dbt v2 features, strengthen my analytics engineering
 - Strengthen my data transformation and modelling skills.
 - Apply analytics engineering best practices.
 - Document solutions, challenges and key lessons learned.
+
+### Branch Structure
+
+| Branch | Description |
+| :--- | :--- |
+| `main` | Original, unmodified dbt Labs project. |
+| `solutions` | Latest cumulative state of the project, including all completed challenges. |
+| `day-XX` | Snapshot of the project upon completion of an individual daily challenge. |
+
+Each daily branch is created from `solutions` and merged back into `solutions` upon completion. Daily solution branches are preserved so that readers can explore the implementation at each stage of the challenge.
 
 ## 📅 Challenge Progress
 
