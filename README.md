@@ -25,27 +25,34 @@ The objective is to explore dbt v2 features, strengthen my analytics engineering
 | Branch | Description |
 | :--- | :--- |
 | `main` | Original, unmodified dbt Labs project. |
-| `solutions` | Latest cumulative state of the project, including all completed challenges. |
+| `challenge` | Latest cumulative state of the project, including all completed challenges. |
 | `day-XX` | Snapshot of the project upon completion of an individual daily challenge. |
 
 Each daily branch is created from `solutions` and merged back into `solutions` upon completion. Daily solution branches are preserved so that readers can explore the implementation at each stage of the challenge.
 
 ## 📅 Challenge Progress
 
-| Day | Date | Status |
-|---|---|---|
-| 01 | December 1 |  completed |
-| 02 | December 2 |  completed |
-| 03 | December 3 | ⬜ Pending |
-| 04 | December 4 | ⬜ Pending |
-| 05 | December 7 | ⬜ Pending |
-| 06 | December 8 | ⬜ Pending |
-| 07 | December 9 | ⬜ Pending |
-| 08 | December 10 | ⬜ Pending |
-| 09 | December 11 | ⬜ Pending |
-| 10 | December 14 | ⬜ Pending |
-| 11 | December 15 | ⬜ Pending |
-| 12 | December 16 | ⬜ Pending |
+| Day | Date | Status | solution |
+|---|---|---|---|
+| 01 | December 1 |  completed | [View solution]() | 
+| 02 | December 2 |  completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-02) |
+| 03 | December 3 | ⬜ Pending | [View solution]() |
+| 04 | December 4 | ⬜ Pending | [View solution]() |
+| 05 | December 7 | ⬜ Pending | [View solution]() |
+| 06 | December 8 | ⬜ Pending | [View solution]() |
+| 07 | December 9 | ⬜ Pending | [View solution]() |
+| 08 | December 10 | ⬜ Pending | [View solution]() |
+| 09 | December 11 | ⬜ Pending | [View solution]() |
+| 10 | December 14 | ⬜ Pending | [View solution]() |
+| 11 | December 15 | ⬜ Pending | [View solution]() |
+| 12 | December 16 | ⬜ Pending | [View solution]() |
+
+## README to capture:
+- What: The concept introduced.
+- Why: Why the concept matters in analytics engineering.
+- How: How you implemented it.
+- Errors: Problems you encountered and how you resolved them.
+- Lessons: What you would do differently in a production environment.
 
 ## 🔗 Resources
 
