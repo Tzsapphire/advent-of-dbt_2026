@@ -1,13 +1,19 @@
+# Day 02 — Advent of dbt 2026
+
+## Challenge Overview
 
 
-Commands Used
 
+## Commands Used
+
+```bash
 dbt format
 dbt lint models/intern
 dbt lint models/intern --fix
 dbt build --static-analysis strict
+```
 
-Results
+## Results
 
 Crumb 1: the number of files dbt format changed = 10
 
@@ -15,8 +21,11 @@ Crumb 2: Crumb 2: the number of errors the first lint reports (after formatting,
 
 11 warnigns 23 errors, answer 23
 
+## Key Learnings
 
-use dbt can do it for you:
+- 
+- 
+- 
 
 dbt lint to fix linting 
 
@@ -24,31 +33,24 @@ dbt lint --fix models/intern
 
 --fix rewrites the files, so read the result before you trust it (git diff or your editor's source-control panel shows every change). You're done when dbt lint models/intern reports no errors and dbt build --static-analysis strict is still green.
 
-Key Learnings
-
-
-
-
-
-
+## Challenges Encountered
 
 Challenges Encountered
 
 learnt to use git diff --stat
-to see the differences in the modificiations 
+shows you the differences in the modificiations 
 
-Concepts Covered
+## Concepts Covered
 
-SQL formatting
+- SQL formatting
+- SQL linting
+- Static analysis
+- Column reference qualification
+- Reviewing automated changes with Git
 
-SQL linting
+## Status
 
-Static analysis
-
-Column reference qualification
-
-Reviewing automated changes with Git
-
+Optional tasks pending
 
 NOTE
 --fix left some warnings. Fix a few by hand and see why dbt doesn't change those automatically.
