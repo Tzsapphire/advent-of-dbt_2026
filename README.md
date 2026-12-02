@@ -1,45 +1,49 @@
-# Advent of dbt
+# 🎄 Advent of dbt 2026
 
-Advent of dbt is a December 2026 puzzle calendar for people who already know dbt basics. Each weekday from December 1 to 16 brings a short story and a two-part challenge that teaches one feature of dbt v2, in this one dbt project, which grows a little every day. Everything runs locally on DuckDB.
+This repository documents my participation in the **Advent of dbt 2026**, a 12-day challenge organised by dbt Labs from December 1–16, 2026.
 
-**The puzzles are on the website: https://dbt-labs.github.io/advent-of-dbt/.** Start with its [Start here](https://dbt-labs.github.io/advent-of-dbt/start-here.html) page.
+The objective is to explore dbt v2 features, strengthen my analytics engineering skills, and apply new concepts through practical, hands-on challenges.
 
-## Get started
+## 🛠️ Tech Stack
 
-You need **dbt 2.0.13 or later** ([how to install it](https://docs.getdbt.com/docs/local/install-dbt?version=2)) and git.
+- dbt v2 (2.0.13 or later)
+- DuckDB
+- SQL
+- Git & GitHub
 
-```shell
-git clone https://github.com/dbt-labs/advent-of-dbt.git
-cd advent-of-dbt
-git checkout -f day-01-start
-dbt deps
-dbt build
-```
+## 🎯 Learning Objectives
 
-This loads the seeds into a local DuckDB file (`advent_of_dbt.duckdb`) and builds everything. Each day's page on the website says what to do next.
+- Explore new features introduced in dbt v2.
+- Strengthen my data transformation and modelling skills.
+- Apply analytics engineering best practices.
+- Document solutions, challenges and key lessons learned.
 
-A new day opens every weekday at 8am CET (7am GMT, 2am ET, 6pm AEDT), with a `day-NN-start` tag here.
+## 📅 Challenge Progress
 
-## Stuck or late?
+| Day | Date | Status |
+|---|---|---|
+| 01 | December 1 | ⬜ Pending |
+| 02 | December 2 | ⬜ Pending |
+| 03 | December 3 | ⬜ Pending |
+| 04 | December 4 | ⬜ Pending |
+| 05 | December 7 | ⬜ Pending |
+| 06 | December 8 | ⬜ Pending |
+| 07 | December 9 | ⬜ Pending |
+| 08 | December 10 | ⬜ Pending |
+| 09 | December 11 | ⬜ Pending |
+| 10 | December 14 | ⬜ Pending |
+| 11 | December 15 | ⬜ Pending |
+| 12 | December 16 | ⬜ Pending |
 
-Every day has a start tag. Get the new tags, check one out and carry on:
+## 🔗 Resources
 
-```shell
-git fetch --tags --force
-git checkout -f day-07-start
-git clean -fd
-```
+- [Official Advent of dbt Challenge](https://dbt-labs.github.io/advent-of-dbt/)
+- [Original GitHub Repository](https://github.com/dbt-labs/advent-of-dbt)
+- [dbt Documentation](https://docs.getdbt.com/)
+- [DuckDB Documentation](https://duckdb.org/docs/)
 
-`git checkout -f` throws away your changes to the project's files, and `git clean -fd` deletes the files you added, so copy anything you want to keep first.
+## Acknowledgements
 
-## Where to talk
+Thanks to dbt Labs for organising this challenge and providing an opportunity to learn and experiment with dbt v2.
 
-Join `#advent-of-dbt` in the [dbt Community Slack](https://www.getdbt.com/community/join-the-community), with one thread per day. Please keep answers out of the main channel. Share your progress on LinkedIn with `#AdventOfdbt`.
-
-## Support
-
-This project is provided as-is, without SLAs, and is maintained on a best-effort basis. To report a problem or ask a question, open an issue. To report a security vulnerability, follow the [dbt Labs security policy](https://github.com/dbt-labs/.github/blob/main/SECURITY.md) and do not use a public issue.
-
-## License
-
-[Apache 2.0](LICENSE)
+#AdventOfdbt #AnalyticsEngineering #dbt #DuckDB
