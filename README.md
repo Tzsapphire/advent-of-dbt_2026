@@ -1,45 +1,62 @@
-# Advent of dbt
 
-Advent of dbt is a December 2026 puzzle calendar for people who already know dbt basics. Each weekday from December 1 to 16 brings a short story and a two-part challenge that teaches one feature of dbt v2, in this one dbt project, which grows a little every day. Everything runs locally on DuckDB.
 
-**The puzzles are on the website: https://dbt-labs.github.io/advent-of-dbt/.** Start with its [Start here](https://dbt-labs.github.io/advent-of-dbt/start-here.html) page.
+Commands Used
 
-## Get started
+dbt format
+dbt lint models/intern
+dbt lint models/intern --fix
+dbt build --static-analysis strict
 
-You need **dbt 2.0.13 or later** ([how to install it](https://docs.getdbt.com/docs/local/install-dbt?version=2)) and git.
+Results
 
-```shell
-git clone https://github.com/dbt-labs/advent-of-dbt.git
-cd advent-of-dbt
-git checkout -f day-01-start
-dbt deps
-dbt build
-```
+Crumb 1: the number of files dbt format changed = 10
 
-This loads the seeds into a local DuckDB file (`advent_of_dbt.duckdb`) and builds everything. Each day's page on the website says what to do next.
+Crumb 2: Crumb 2: the number of errors the first lint reports (after formatting, before you fix anything).
 
-A new day opens every weekday at 8am CET (7am GMT, 2am ET, 6pm AEDT), with a `day-NN-start` tag here.
+11 warnigns 23 errors, answer 23
 
-## Stuck or late?
 
-Every day has a start tag. Get the new tags, check one out and carry on:
+use dbt can do it for you:
 
-```shell
-git fetch --tags --force
-git checkout -f day-07-start
-git clean -fd
-```
+dbt lint to fix linting 
 
-`git checkout -f` throws away your changes to the project's files, and `git clean -fd` deletes the files you added, so copy anything you want to keep first.
+dbt lint --fix models/intern
 
-## Where to talk
+--fix rewrites the files, so read the result before you trust it (git diff or your editor's source-control panel shows every change). You're done when dbt lint models/intern reports no errors and dbt build --static-analysis strict is still green.
 
-Join `#advent-of-dbt` in the [dbt Community Slack](https://www.getdbt.com/community/join-the-community), with one thread per day. Please keep answers out of the main channel. Share your progress on LinkedIn with `#AdventOfdbt`.
+Key Learnings
 
-## Support
 
-This project is provided as-is, without SLAs, and is maintained on a best-effort basis. To report a problem or ask a question, open an issue. To report a security vulnerability, follow the [dbt Labs security policy](https://github.com/dbt-labs/.github/blob/main/SECURITY.md) and do not use a public issue.
 
-## License
 
-[Apache 2.0](LICENSE)
+
+
+
+Challenges Encountered
+
+learnt to use git diff --stat
+to see the differences in the modificiations 
+
+Concepts Covered
+
+SQL formatting
+
+SQL linting
+
+Static analysis
+
+Column reference qualification
+
+Reviewing automated changes with Git
+
+
+NOTE
+--fix left some warnings. Fix a few by hand and see why dbt doesn't change those automatically.
+Run dbt format --check again now that everything is formatted. It passes. It exits with an error whenever a file would be reformatted, which is how you'd enforce formatting in CI.
+
+--to do:
+fix the errors left: most of those errors are ones you hae to fix yourself, 
+
+e.g warning: [ReferenceNotQualified (dbt0170)]: Reference '*' should be qualified if select has more than one referenced table/view. [RF02].
+  --> models/intern/intern_store_summary.sql:1:8
+(the column to be used inthe sbquery snt specified, need to be modified, which I updated )
