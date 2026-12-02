@@ -34,8 +34,8 @@ Each daily branch is created from `solutions` and merged back into `solutions` u
 
 | Day | Date | Status |
 |---|---|---|
-| 01 | December 1 | ⬜ Pending |
-| 02 | December 2 | ⬜ Pending |
+| 01 | December 1 |  completed |
+| 02 | December 2 |  completed |
 | 03 | December 3 | ⬜ Pending |
 | 04 | December 4 | ⬜ Pending |
 | 05 | December 7 | ⬜ Pending |
