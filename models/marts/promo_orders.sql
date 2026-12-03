@@ -37,7 +37,7 @@ orders_with_promo as (
     from orders
     left join promos
         on orders.ordered_on >= promos.starts_on
-        and orders.ordered_on < promos.ends_on
+        and orders.ordered_on <= promos.ends_on
 
 ),
 

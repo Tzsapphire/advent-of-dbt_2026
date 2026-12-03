@@ -36,3 +36,23 @@ unit_tests:
     expect:
       rows:
         - {order_id: 'a', discount_cents: 80, total_after_promo_cents: 320}
+
+  - name: promo_boundaries
+    description: "the exact promo per day"
+    model: promo_orders
+    given:
+      - input: ref('orders')
+        rows:
+          - {order_id: 'before', ordered_at: '2025-12-13', subtotal_cents: 400}
+          - {order_id: 'first_day', ordered_at: '2025-12-14', subtotal_cents: 400}
+          - {order_id: 'last_day', ordered_at: '2025-12-25', subtotal_cents: 400}
+          - {order_id: 'after', ordered_at: '2025-12-26', subtotal_cents: 400}
+      - input: ref('holiday_promos')
+        rows:
+          - {promo_name: 'Twelve Days of Jaffles', starts_on: '2025-12-14', ends_on: '2025-12-25', discount_pct: 20}
+    expect:
+      rows:
+        - {order_id: 'before', discount_cents: 0, total_after_promo_cents: 400}
+        - {order_id: 'first_day', discount_cents: 80, total_after_promo_cents: 320}
+        - {order_id: 'last_day', discount_cents: 80, total_after_promo_cents: 320}
+        - {order_id: 'after', discount_cents: 0, total_after_promo_cents: 400}
