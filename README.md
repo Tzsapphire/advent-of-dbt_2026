@@ -34,9 +34,9 @@ Each daily branch is created from `solutions` and merged back into `solutions` u
 
 | Day | Date | Status | solution |
 |---|---|---|---|
-| 01 | December 1 |  completed | [View solution]() | 
+| 01 | December 1 |  completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-1) | 
 | 02 | December 2 |  completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-02) |
-| 03 | December 3 | ⬜ Pending | [View solution]() |
+| 03 | December 3 | ⬜ Pending | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-03) |
 | 04 | December 4 | ⬜ Pending | [View solution]() |
 | 05 | December 7 | ⬜ Pending | [View solution]() |
 | 06 | December 8 | ⬜ Pending | [View solution]() |
