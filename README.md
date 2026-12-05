@@ -28,7 +28,8 @@ The objective is to explore dbt v2 features, strengthen my analytics engineering
 | `challenge` | Latest cumulative state of the project, including all completed challenges. |
 | `day-XX` | Snapshot of the project upon completion of an individual daily challenge. |
 
-Each daily branch is created from `solutions` and merged back into `solutions` upon completion. Daily solution branches are preserved so that readers can explore the implementation at each stage of the challenge.
+Each daily branch is created directly from its corresponding official dbt Labs starter tag (day-NN-start). 
+Daily solutions are developed independently to allow readers explore individual implementations and key learnings from each day. The challenge branch serves as the central navigation point for tracking progress and accessing daily solutions.
 
 ## 📅 Challenge Progress
 
