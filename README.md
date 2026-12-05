@@ -2,44 +2,37 @@
 
 Advent of dbt is a December 2026 puzzle calendar for people who already know dbt basics. Each weekday from December 1 to 16 brings a short story and a two-part challenge that teaches one feature of dbt v2, in this one dbt project, which grows a little every day. Everything runs locally on DuckDB.
 
-**The puzzles are on the website: https://dbt-labs.github.io/advent-of-dbt/.** Start with its [Start here](https://dbt-labs.github.io/advent-of-dbt/start-here.html) page.
 
-## Get started
+# TOPIC: INFORMATION SCHEMA
 
-You need **dbt 2.0.13 or later** ([how to install it](https://docs.getdbt.com/docs/local/install-dbt?version=2)) and git.
+The information schema is a set of tables about your project, one for each kind of thing in it: models, seeds, sources, data_tests, column_lineage and more. dbt can print one for you:
 
-```shell
-git clone https://github.com/dbt-labs/advent-of-dbt.git
-cd advent-of-dbt
-git checkout -f day-01-start
-dbt deps
-dbt build
-```
+dbt show --info seeds
+dbt show --inline "select name from {{ info_schema('seeds') }}"
 
-This loads the seeds into a local DuckDB file (`advent_of_dbt.duckdb`) and builds everything. Each day's page on the website says what to do next.
+## Question crumb 1:  a number, the count of models in the project.
 
-A new day opens every weekday at 8am CET (7am GMT, 2am ET, 6pm AEDT), with a `day-NN-start` tag here.
+#solution
+run: dbt show --inline "select count(*) from {{ info_schema('models') }}"
 
-## Stuck or late?
+### answer crumb 1: 30
 
-Every day has a start tag. Get the new tags, check one out and carry on:
+# NEXT : LINEAGE
+Lineage is the trail of what feeds what. The old docs site showed it between models only: this model reads from that one. dbt v2 can show it for every column: this column of revenue_by_filling comes from that column of another model, which comes from a column of a seed. That's exactly what you need to find where filling_origin comes from.
 
-```shell
-git fetch --tags --force
-git checkout -f day-07-start
-git clean -fd
-```
+to use column lineage: 
+Column lineage needs dbt to understand every column of every model, which is what --static-analysis strict makes it do (you used it on day 1). And dbt has to write the information schema to disk, which is what --generate-info-schema does
+dbt compile --static-analysis strict --generate-info-schema
 
-`git checkout -f` throws away your changes to the project's files, and `git clean -fd` deletes the files you added, so copy anything you want to keep first.
+## Crumb 2: a number, the count of columns upstream of filling_origin.
 
-## Where to talk
+solution: dbt show --inline "with recursive up as (select parent_node_unique_id as node, parent_column_name as col from {{ info_schema('column_lineage') }} where child_node_unique_id = 'model.jaffle_shop.revenue_by_filling' and child_column_name = 'filling_origin' and evolution <> 'scan' union select l.parent_node_unique_id, l.parent_column_name from {{ info_schema('column_lineage') }} l join up on l.child_node_unique_id = up.node and l.child_column_name = up.col where l.evolution <> 'scan') select count(*) as n from up"
 
-Join `#advent-of-dbt` in the [dbt Community Slack](https://www.getdbt.com/community/join-the-community), with one thread per day. Please keep answers out of the main channel. Share your progress on LinkedIn with `#AdventOfdbt`.
+### Crumb 2 : answer is 3
 
-## Support
 
-This project is provided as-is, without SLAs, and is maintained on a best-effort basis. To report a problem or ask a question, open an issue. To report a security vulnerability, follow the [dbt Labs security policy](https://github.com/dbt-labs/.github/blob/main/SECURITY.md) and do not use a public issue.
-
-## License
-
-[Apache 2.0](LICENSE)
+# To Go further
+Query column_lineage for the links into filling_origin. Each link has an evolution, which is copy, scan or mod. Find an example of each in the results, in this chain or in the rest of the project, and work out what they mean.
+Take the trail of the revenue column of revenue_by_filling without leaving out the scan links. How many more columns show up, and why are they there?
+Add a column to fillings (say, the supplier), compile again with the same command, and check that it shows up in the lineage.
+Read Information Schema tables and the dbt show reference.
