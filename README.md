@@ -60,17 +60,6 @@ dbt check models_have_an_owner
 
 **Result:** `5`
 
-## yet another check
-
-Write a second check, model_names_are_short, that returns every model that breaks the rule. This time you don't need to be told where to look, but the information schema reference lists the columns of each view.
-
-
-```bash
-    select unique_id, name, original_file_path
-from {{ info_schema('models') }}
-where len(string_split(name, '_')) > 3
-```
-
 
 ### Crumb 2 — second check, model_names_are_short
 
@@ -84,11 +73,7 @@ from {{ info_schema('models') }}
 where len(string_split(name, '_')) > 3
 ```
 
-**Result:** `5`
-
-
-### Understanding the Solution
-
+**Result:** `3`
 
 
 ## 3. Challenge Results
