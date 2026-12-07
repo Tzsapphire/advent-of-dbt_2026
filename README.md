@@ -4,42 +4,114 @@ Advent of dbt is a December 2026 puzzle calendar for people who already know dbt
 
 **The puzzles are on the website: https://dbt-labs.github.io/advent-of-dbt/.** Start with its [Start here](https://dbt-labs.github.io/advent-of-dbt/start-here.html) page.
 
-## Get started
+## Topics Covered
 
-You need **dbt 2.0.13 or later** ([how to install it](https://docs.getdbt.com/docs/local/install-dbt?version=2)) and git.
+- dbt Information Schema
 
-```shell
-git clone https://github.com/dbt-labs/advent-of-dbt.git
-cd advent-of-dbt
-git checkout -f day-01-start
-dbt deps
-dbt build
+
+## 1. dbt Checks
+
+Checks are SQL queries that assert rules and standards about your project metadata. 
+Define rules (such as every model must have a description, required tags are set, and so on) 
+and dbt enforces them before any warehouse work runs.
+also when there is a check that diesnt pass the rquirement, dbt cannot build at all, so its an important feature to ensure 
+
+
+The dbt Information Schema provides a collection of tables containing metadata about a dbt project. These include models, seeds, sources, data tests, column lineage and other project resources.
+
+It allows developers to explore and analyse project metadata directly using SQL.
+
+### Example Commands
+
+View information about seeds:
+
+```bash
+dbt check model
 ```
 
-This loads the seeds into a local DuckDB file (`advent_of_dbt.duckdb`) and builds everything. Each day's page on the website says what to do next.
+Query specific metadata columns:
 
-A new day opens every weekday at 8am CET (7am GMT, 2am ET, 6pm AEDT), with a `day-NN-start` tag here.
+```bash
+dbt show --inline "select count(*) as n from {{ info_schema('models') }} where (meta ->> 'owner') is null"
+```
+also use:
+    (meta ->> 'owner') to read the key-value pairs in JSON formats
 
-## Stuck or late?
+"where (meta ->> 'owner') is null": where the 'owner' value in the 'meta' key of the {models} info_schema is null
 
-Every day has a start tag. Get the new tags, check one out and carry on:
+### Crumb 1 — Count the Models, models_have_an_owner
 
-```shell
-git fetch --tags --force
-git checkout -f day-07-start
-git clean -fd
+**Objective:** Write a check called models_have_an_owner that returns every model without an owner. Then run just that check by its name:
+
+**Solution:**
+sql:
+
+
+```bash
+select unique_id, name, original_file_path
+from {{ info_schema('models') }}
+where (meta ->> 'owner') is null
 ```
 
-`git checkout -f` throws away your changes to the project's files, and `git clean -fd` deletes the files you added, so copy anything you want to keep first.
 
-## Where to talk
+```bash
+dbt check models_have_an_owner
+```
 
-Join `#advent-of-dbt` in the [dbt Community Slack](https://www.getdbt.com/community/join-the-community), with one thread per day. Please keep answers out of the main channel. Share your progress on LinkedIn with `#AdventOfdbt`.
+**Result:** `5`
 
-## Support
+## yet another check
 
-This project is provided as-is, without SLAs, and is maintained on a best-effort basis. To report a problem or ask a question, open an issue. To report a security vulnerability, follow the [dbt Labs security policy](https://github.com/dbt-labs/.github/blob/main/SECURITY.md) and do not use a public issue.
+Write a second check, model_names_are_short, that returns every model that breaks the rule. This time you don't need to be told where to look, but the information schema reference lists the columns of each view.
 
-## License
 
-[Apache 2.0](LICENSE)
+```bash
+    select unique_id, name, original_file_path
+from {{ info_schema('models') }}
+where len(string_split(name, '_')) > 3
+```
+
+
+### Crumb 2 — second check, model_names_are_short
+
+**Objective:** Write a second check, model_names_are_short, that returns every model that breaks the rule. This time you don't need to be told where to look, but the information schema reference lists the columns of each view.
+
+**Solution:**
+
+```bash
+    select unique_id, name, original_file_path
+from {{ info_schema('models') }}
+where len(string_split(name, '_')) > 3
+```
+
+**Result:** `5`
+
+
+### Understanding the Solution
+
+
+
+## 3. Challenge Results
+
+| Crumb | Objective | Answer |
+|---|---|---:|
+| 1 | Total number of models models_have_an_owner | 5 |
+| 2 |Total number of models model_names_are_short  | 3 |
+
+## 4. Key Learnings
+
+- 
+
+## 5. Going Further — Optional Exercises
+
+- [ ] Make your owner check advisory: in dbt_project.yml, add checks:, then jaffle_shop:, then models_have_an_owner: with +severity: warn under it. Remove an owner and run dbt build. It now warns and carries on.
+- [ ] Write a third rule: every model needs a description. Which columns of the models view would you use?
+- [ ] Read Checks and the dbt check reference.
+
+
+## 6. Resources
+
+- [Advent of dbt](https://dbt-labs.github.io/advent-of-dbt/)
+- [Official GitHub Repository](https://github.com/dbt-labs/advent-of-dbt)
+- [dbt Documentation](https://docs.getdbt.com/)
+

@@ -38,7 +38,16 @@ models:
       +materialized: table
       +meta:
         owner: jairko
+    intern:
+      +meta:
+        owner: jairko        
 
 # dbt checks read the information schema; this is the version they are written against.
 info_schema:
   version: 1
+
+
+flags:
+  warn_error_options:
+    silence:
+      - InvalidConfig
