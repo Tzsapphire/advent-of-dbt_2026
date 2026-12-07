@@ -21,6 +21,11 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+flags:
+  warn_error_options:
+    silence:
+      - InvalidConfig
+
 seeds:
   jaffle_shop:
     +schema: raw
