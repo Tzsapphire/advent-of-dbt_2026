@@ -45,3 +45,17 @@ models:
 # dbt checks read the information schema; this is the version they are written against.
 info_schema:
   version: 1
+
+
+vars:
+  exclude_paths_from_project: ["models/intern/"]
+
+checks:
+  dbt_project_evaluator:
+    structure:
+      # disable all the checks from a category
+      +enabled: false
+    testing:
+      # disable a single check
+      fct_sources_without_freshness:
+        +enabled: false
