@@ -10,6 +10,9 @@ models:
         entity:
           type: primary
           name: location
+        data_tests:
+          - unique
+          - not_null
       - name: location_name
         dimension:
           type: categorical

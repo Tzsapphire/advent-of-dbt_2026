@@ -9,6 +9,9 @@ models:
         entity:
           type: primary
           name: product
+        data_tests:
+          - unique
+          - not_null
       - name: product_name
         dimension:
           type: categorical

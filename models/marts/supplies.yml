@@ -11,7 +11,10 @@ models:
           name: supply
       - name: supply_id
         dimension:
-          type: categorical
+          type: categorical    
+        data_tests:
+          - unique
+          - not_null
       - name: product_id
         dimension:
           type: categorical
