@@ -6,36 +6,71 @@ Advent of dbt is a December 2026 puzzle calendar for people who already know dbt
 
 ## Get started
 
-You need **dbt 2.0.13 or later** ([how to install it](https://docs.getdbt.com/docs/local/install-dbt?version=2)) and git.
+Day 6:
 
-```shell
-git clone https://github.com/dbt-labs/advent-of-dbt.git
-cd advent-of-dbt
-git checkout -f day-01-start
-dbt deps
-dbt build
+
+The dbt project evaluator package ( Home - dbt_project_evaluator )
+
+Contains several checks that are aligned with dbt Labs best practices for dbt projects. They cover several areas of your project including : Modeling, Testing, Documentation, Structure, Performance and Governance. 
+Unlike checks, usign the dbt project evaluator checks only report the checks but dont stop the build. 
+
+For the first question: 
+
+⇒ How many of the Guild's rules does the shop break? In other words, how many checks found something?
+
+Crumb 1: a number, the count of checks that found something. (Don't use the line at the end, Finished 'check' with … warnings. It counts other warnings too.)
+
+Answer is   10, 
+have to count the checks that didnt pass
+
+![models_not_pass_checks](models-check.png)
+
+![models-and-violations](models-violations.png)
+
+
+
+She gives three rulings:
+
+- The intern's folder is being retired, so there is no point inspecting it.
+- This shop keeps plain names and a flat layout, so the structure rules (names, folders and directories) don't apply.
+- The shop's sources are seed files, which never get any fresher, so the check that asks for source freshness doesn't apply.
+
+Apply the three rulings to the package, in dbt_project.yml, and nothing else. The package documents how to exclude paths and how to disable checks. Then run dbt check again. Count before you fix any of the findings that are left.
+
+
+
+
+![exclude-checks-from-pckg-evaluator](image.png)
+
 ```
 
-This loads the seeds into a local DuckDB file (`advent_of_dbt.duckdb`) and builds everything. Each day's page on the website says what to do next.
+#disabling intern folder
+vars:
+  exclude_paths_from_project: ["models/intern/"]
 
-A new day opens every weekday at 8am CET (7am GMT, 2am ET, 6pm AEDT), with a `day-NN-start` tag here.
+# disable all the checks from a category
 
-## Stuck or late?
-
-Every day has a start tag. Get the new tags, check one out and carry on:
-
-```shell
-git fetch --tags --force
-git checkout -f day-07-start
-git clean -fd
+checks:
+  dbt_project_evaluator:
+    structure:
+      # disable all the checks from a category
+      +enabled: false
+    testing:
+      # disable a single check
+      fct_sources_without_freshness:
+        +enabled: false
 ```
 
-`git checkout -f` throws away your changes to the project's files, and `git clean -fd` deletes the files you added, so copy anything you want to keep first.
 
-## Where to talk
+Crumb 2: a number, the total of the violations that are left after the three rulings. This time count the violations, not the checks: add up the N of each found with N violation(s) line.
+Soln= 9
 
-Join `#advent-of-dbt` in the [dbt Community Slack](https://www.getdbt.com/community/join-the-community), with one thread per day. Please keep answers out of the main channel. Share your progress on LinkedIn with `#AdventOfdbt`.
 
+A test is not the only way to deal with a finding. Take one of the primary-key tests you added out again, and instead accept that finding with an exception, using the dbt_project_evaluator_exceptions variable. Read how in the package's documentation on exceptions. The finding goes away, but dbt check now reports something else. What, and why?
+Make one category blocking: set +severity: error on testing and see dbt build stop on a missing test.
+Run dbt check fct_test_coverage and read what the coverage rows measure.
+Read the package documentation.
+Did dbt deps warn you about AiProviderUnset in Part 1? dbt found agent skills in the package. A skill is a set of instructions that a coding agent (Claude Code, Cursor, Codex...) reads when your request matches it. This package ships three: using-dbt-project-evaluator (run the checks, change thresholds, add exceptions, run them in CI), fixing-dbt-project-evaluator-violations (fix what dbt check reports, one rule at a time) and migrating-dbt-project-evaluator-to-v2 (move a project from version 1). dbt installs them only once it knows which agent you use. Try dbt deps --ai-provider claude: it copies them into .claude/skills/ (cursor, codex and the others use .agents/skills/). To keep the setting, put ai_provider under flags: in dbt_project.yml. Then open a SKILL.md file to see what your agent would be told. The skills are new files that git doesn't track, so the next day's git clean -fd deletes them, and dbt deps puts them back.
 ## Support
 
 This project is provided as-is, without SLAs, and is maintained on a best-effort basis. To report a problem or ask a question, open an issue. To report a security vulnerability, follow the [dbt Labs security policy](https://github.com/dbt-labs/.github/blob/main/SECURITY.md) and do not use a public issue.
