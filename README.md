@@ -32,7 +32,7 @@ solution: dbt show --inline "with recursive up as (select parent_node_unique_id 
 
 
 # To Go further
-Query column_lineage for the links into filling_origin. Each link has an evolution, which is copy, scan or mod. Find an example of each in the results, in this chain or in the rest of the project, and work out what they mean.
-Take the trail of the revenue column of revenue_by_filling without leaving out the scan links. How many more columns show up, and why are they there?
-Add a column to fillings (say, the supplier), compile again with the same command, and check that it shows up in the lineage.
-Read Information Schema tables and the dbt show reference.
+- Query column_lineage for the links into filling_origin. Each link has an evolution, which is copy, scan or mod. Find an example of each in the results, in this chain or in the rest of the project, and work out what they mean.
+- Take the trail of the revenue column of revenue_by_filling without leaving out the scan links. How many more columns show up, and why are they there?
+- Add a column to fillings (say, the supplier), compile again with the same command, and check that it shows up in the lineage.
+- Read Information Schema tables and the dbt show reference.
