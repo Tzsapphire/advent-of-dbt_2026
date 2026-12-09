@@ -65,15 +65,16 @@ checks:
 Crumb 2: a number, the total of the violations that are left after the three rulings. This time count the violations, not the checks: add up the N of each found with N violation(s) line.
 Soln= 9
 
+### go further
+- A test is not the only way to deal with a finding. Take one of the primary-key tests you added out again, and instead accept that finding with an exception, using the dbt_project_evaluator_exceptions variable. Read how in the package's documentation on exceptions. The finding goes away, but dbt check now reports something else. What, and why?
+- Make one category blocking: set +severity: error on testing and see dbt build stop on a missing test.
+- Run dbt check fct_test_coverage and read what the coverage rows measure.
+- Read the package documentation.
+- Did dbt deps warn you about AiProviderUnset in Part 1? dbt found agent skills in the package. A skill is a set of instructions that a coding agent (Claude Code, Cursor, Codex...) reads when your request matches it. This package ships three: using-dbt-project-evaluator (run the checks, change thresholds, add exceptions, run them in CI), fixing-dbt-project-evaluator-violations (fix what dbt check reports, one rule at a time) and migrating-dbt-project-evaluator-to-v2 (move a project from version 1). dbt installs them only once it knows which agent you use. Try dbt deps --ai-provider claude: it copies them into .claude/skills/ (cursor, codex and the others use .agents/skills/). To keep the setting, put ai_provider under flags: in dbt_project.yml. Then open a SKILL.md file to see what your agent would be told. The skills are new files that git doesn't track, so the next day's git clean -fd deletes them, and dbt deps puts them back.
 
-A test is not the only way to deal with a finding. Take one of the primary-key tests you added out again, and instead accept that finding with an exception, using the dbt_project_evaluator_exceptions variable. Read how in the package's documentation on exceptions. The finding goes away, but dbt check now reports something else. What, and why?
-Make one category blocking: set +severity: error on testing and see dbt build stop on a missing test.
-Run dbt check fct_test_coverage and read what the coverage rows measure.
-Read the package documentation.
-Did dbt deps warn you about AiProviderUnset in Part 1? dbt found agent skills in the package. A skill is a set of instructions that a coding agent (Claude Code, Cursor, Codex...) reads when your request matches it. This package ships three: using-dbt-project-evaluator (run the checks, change thresholds, add exceptions, run them in CI), fixing-dbt-project-evaluator-violations (fix what dbt check reports, one rule at a time) and migrating-dbt-project-evaluator-to-v2 (move a project from version 1). dbt installs them only once it knows which agent you use. Try dbt deps --ai-provider claude: it copies them into .claude/skills/ (cursor, codex and the others use .agents/skills/). To keep the setting, put ai_provider under flags: in dbt_project.yml. Then open a SKILL.md file to see what your agent would be told. The skills are new files that git doesn't track, so the next day's git clean -fd deletes them, and dbt deps puts them back.
-## Support
 
-This project is provided as-is, without SLAs, and is maintained on a best-effort basis. To report a problem or ask a question, open an issue. To report a security vulnerability, follow the [dbt Labs security policy](https://github.com/dbt-labs/.github/blob/main/SECURITY.md) and do not use a public issue.
+
+
 
 ## License
 
