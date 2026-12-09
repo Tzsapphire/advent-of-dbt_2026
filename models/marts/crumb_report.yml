@@ -1,0 +1,13 @@
+models:
+  - name: crumb_report
+    description: "The Old Toastmaster's crumb report, with notes for each recipe step. One row per recipe."
+    columns:
+      - name: recipe_step
+        description: The jaffle's SKU.
+        data_tests:
+          - unique
+          - not_null
+      - name: golden_crumbs
+        description: a number
+      - name: note
+        description: notes on each step
