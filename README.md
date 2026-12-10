@@ -6,39 +6,28 @@ Advent of dbt is a December 2026 puzzle calendar for people who already know dbt
 
 ## Get started
 
-You need **dbt 2.0.13 or later** ([how to install it](https://docs.getdbt.com/docs/local/install-dbt?version=2)) and git.
+###metric flow
+ask MetricFlow for the shop's revenue on Christmas Day 2025, with mf query. Every metric can be grouped by metric_time, the date each order counts on, at the grain you choose (metric_time__day, metric_time__month...).
 
-```shell
-git clone https://github.com/dbt-labs/advent-of-dbt.git
-cd advent-of-dbt
-git checkout -f day-01-start
-dbt deps
-dbt build
-```
+use: mf query --metrics revenue --group-by metric_time__day --start-time 2025-12-25 --end-time 2025-12-25
 
-This loads the seeds into a local DuckDB file (`advent_of_dbt.duckdb`) and builds everything. Each day's page on the website says what to do next.
+I did: mf query --metrics revenue --group-by metric_time --where "{{ TimeDimension('metric_time', 'day')}} >= '2025-12-25' and metric_time__da
+y < '2025-12-26' "
 
-A new day opens every weekday at 8am CET (7am GMT, 2am ET, 6pm AEDT), with a `day-NN-start` tag here.
+## Crumb 1: a number, the shop's revenue on Christmas Day 2025.
+answer = 524
 
-## Stuck or late?
 
-Every day has a start tag. Get the new tags, check one out and carry on:
+## Crumb 2: a number, how much more revenue the golden day made than the same day one week earlier.
+answer: 392
 
-```shell
-git fetch --tags --force
-git checkout -f day-07-start
-git clean -fd
-```
 
-`git checkout -f` throws away your changes to the project's files, and `git clean -fd` deletes the files you added, so copy anything you want to keep first.
-
-## Where to talk
-
-Join `#advent-of-dbt` in the [dbt Community Slack](https://www.getdbt.com/community/join-the-community), with one thread per day. Please keep answers out of the main channel. Share your progress on LinkedIn with `#AdventOfdbt`.
-
-## Support
-
-This project is provided as-is, without SLAs, and is maintained on a best-effort basis. To report a problem or ask a question, open an issue. To report a security vulnerability, follow the [dbt Labs security policy](https://github.com/dbt-labs/.github/blob/main/SECURITY.md) and do not use a public issue.
+### Go further
+- Add --explain to any mf query to see the SQL that MetricFlow wrote. Try it on the saved query: the week offset becomes a second subquery, joined on the date.
+- Find the golden week: group by metric_time__week instead. Does your metric still make sense at that grain?
+- Write orders_vs_last_week and add it to the saved query. Was the golden day also the day with the most extra orders?
+- mf list dimensions --metrics revenue shows everything revenue can be split by. Split Christmas Day by product type.
+- Read the MetricFlow commands and the derived metrics reference.
 
 ## License
 
