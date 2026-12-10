@@ -6,39 +6,48 @@ Advent of dbt is a December 2026 puzzle calendar for people who already know dbt
 
 ## Get started
 
-You need **dbt 2.0.13 or later** ([how to install it](https://docs.getdbt.com/docs/local/install-dbt?version=2)) and git.
+##dbt charts
 
-```shell
-git clone https://github.com/dbt-labs/advent-of-dbt.git
-cd advent-of-dbt
-git checkout -f day-01-start
-dbt deps
-dbt build
-```
 
-This loads the seeds into a local DuckDB file (`advent_of_dbt.duckdb`) and builds everything. Each day's page on the website says what to do next.
+then write the missing query: one row, with the name of the month that took the most revenue, in a column called month (the KPI's value). Count revenue like the daily chart does, from order_items.
 
-A new day opens every weekday at 8am CET (7am GMT, 2am ET, 6pm AEDT), with a `day-NN-start` tag here.
+Crumb 1: a word, the month the KPI shows. == January
 
-## Stuck or late?
+  best_month:
+    sql: |
+      select date_trunc('month', ordered_at) as month, sum(product_price) as revenue
+      from {{ ref('order_items') }}
+      group by 1
+      order by 2 desc
+      limit 1
 
-Every day has a start tag. Get the new tags, check one out and carry on:
 
-```shell
-git fetch --tags --force
-git checkout -f day-07-start
-git clean -fd
-```
+##dct exposures
+dct exposures writes one exposure for each board that uses ref(), in models/dbt_charts/exposures.yml. Run it, and open the file. Then ask dbt which models the window depends on, all the way up. dbt ls with a + in front of a selector lists a node's ancestors, and an exposure is selected as exposure:<name>.
 
-`git checkout -f` throws away your changes to the project's files, and `git clean -fd` deletes the files you added, so copy anything you want to keep first.
 
-## Where to talk
+Crumb 2: a number, how many models the window board depends on.
 
-Join `#advent-of-dbt` in the [dbt Community Slack](https://www.getdbt.com/community/join-the-community), with one thread per day. Please keep answers out of the main channel. Share your progress on LinkedIn with `#AdventOfdbt`.
+dbt ls --select "+exposure:window" --resource-type model
 
-## Support
+jaffle_shop.marts.order_items
+jaffle_shop.marts.orders
+jaffle_shop.marts.products
+jaffle_shop.staging.stg_order_items
+jaffle_shop.staging.stg_orders
+jaffle_shop.staging.stg_products
+jaffle_shop.staging.stg_supplies
 
-This project is provided as-is, without SLAs, and is maintained on a best-effort basis. To report a problem or ask a question, open an issue. To report a security vulnerability, follow the [dbt Labs security policy](https://github.com/dbt-labs/.github/blob/main/SECURITY.md) and do not use a public issue.
+
+
+
+## Go further
+
+
+- Boards are code, so they can go through CI like your models. dct validate charts/ checks every board's YAML, query names and ref()s without running a query (it warns that it can't check the columns of models written with select *, which the jaffle-shop models are). dct exposures --check fails when a board changed and the exposures file wasn't regenerated. dct init ci writes a GitHub Actions workflow that runs the checks on every pull request.
+- Follow the lineage the other way: dbt ls --select "stg_products+" now ends with the window.
+- Make one of the board's models public (access: public in its config:) and switch the rule back on. Read what the rulebook asks for next.
+- dct examples lists complete example boards, and the quick guide covers every chart type.
 
 ## License
 
