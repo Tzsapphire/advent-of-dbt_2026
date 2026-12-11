@@ -42,7 +42,7 @@ Daily solutions are developed independently to allow readers explore individual 
 | 05 | December 7 | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-05) |
 | 06 | December 8 | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-06) |
 | 07 | December 9 | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-07) |
-| 08 | December 10 | ⬜ Pending | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-07) |
+| 08 | December 10 | ⬜ Pending | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-08) |
 | 09 | December 11 | ⬜ Pending | [View solution]() |
 | 10 | December 14 | ⬜ Pending | [View solution]() |
 | 11 | December 15 | ⬜ Pending | [View solution]() |
