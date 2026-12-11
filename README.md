@@ -6,39 +6,40 @@ Advent of dbt is a December 2026 puzzle calendar for people who already know dbt
 
 ## Get started
 
-You need **dbt 2.0.13 or later** ([how to install it](https://docs.getdbt.com/docs/local/install-dbt?version=2)) and git.
+# Day 9 of 12 · Fri Dec 11 · OpenTelemetry, traces
 
-```shell
-git clone https://github.com/dbt-labs/advent-of-dbt.git
-cd advent-of-dbt
-git checkout -f day-01-start
-dbt deps
-dbt build
+
+Like the loaves in El-hayass's kitchen, every node goes through stations, called phases: its recipe is written out (render: the Jinja becomes SQL), checked (analyze: the static analysis from day
+
+```
+dbt show --inline "select count(*) from 'target/metadata/otel.parquet' where record_type = 'SpanEnd' and event_type like '%NodeEvaluated' and attributes.phase = 'EXECUTION_PHASE_ANALYZE'"
 ```
 
-This loads the seeds into a local DuckDB file (`advent_of_dbt.duckdb`) and builds everything. Each day's page on the website says what to do next.
+Crumb 1: a number, how many nodes went through the analyze phase.
+88
 
-A new day opens every weekday at 8am CET (7am GMT, 2am ET, 6pm AEDT), with a `day-NN-start` tag here.
 
-## Stuck or late?
 
-Every day has a start tag. Get the new tags, check one out and carry on:
 
-```shell
-git fetch --tags --force
-git checkout -f day-07-start
-git clean -fd
-```
+Each node also has one NodeProcessed span, which covers all its phases. Its attributes.duration_ms is the time dbt spent actually working on the node. Don't use the span's own length (end_time_unix_nano - start_time_unix_nano) for this: it includes the time the node spent waiting for a free thread, which can make a fast model look slow.
 
-`git checkout -f` throws away your changes to the project's files, and `git clean -fd` deletes the files you added, so copy anything you want to keep first.
+Find the model that took the longest. Your times won't match anyone else's, because every laptop is different, but the slow oven is slow on all of them.
 
-## Where to talk
+dbt show --inline "select attributes.name, attributes.duration_ms from 'target/metadata/otel.parquet' where record_type = 'SpanEnd' and event_type like '%NodeProcessed' and attributes.node_type = 'NODE_TYPE_MODEL' order by attributes.duration_ms desc"
+2484, OVEN_TALLY
 
-Join `#advent-of-dbt` in the [dbt Community Slack](https://www.getdbt.com/community/join-the-community), with one thread per day. Please keep answers out of the main channel. Share your progress on LinkedIn with `#AdventOfdbt`.
 
-## Support
 
-This project is provided as-is, without SLAs, and is maintained on a best-effort basis. To report a problem or ask a question, open an issue. To report a security vulnerability, follow the [dbt Labs security policy](https://github.com/dbt-labs/.github/blob/main/SECURITY.md) and do not use a public issue.
+
+
+
+
+Go further
+Fix the slow oven. It works out a running count by joining every item to every earlier item, so its work grows with the square of the rows. A window function does it in one pass: count(*) over (order by ordered_at) counts every row up to the current one's time, ties included, so it gives the same numbers. Build again with telemetry on and compare duration_ms.
+Add up the database time per node: sum the length of the QueryExecuted spans, grouped by attributes.unique_id. Measure each span with date_diff('millisecond', start_time_unix_nano, end_time_unix_nano). How much of the slow oven's processing time is its query? The queries with no unique_id are dbt's own, such as listing what's already in the database.
+Add --log-level-file trace to the build: the parquet then also gets the most detailed log records.
+Give the parquet file to an AI agent and ask it where the build spends its time. It's ordinary data that SQL can read, with every node, phase and query of the run, so an agent with dbt show or DuckDB can sort it, compare runs and point you at the slow models on your own projects, much faster than reading logs.
+Read the telemetry and observability page for the node outcomes and test outcomes the telemetry records, and how to get the same parquet file from a job on the dbt platform.
 
 ## License
 
