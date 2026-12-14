@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_shipments
+    description: "The shipments."
+    columns:
+      - name: shipment_id
+        description: The jaffle's SKU.
+        data_tests:
+          - unique
+          - not_null

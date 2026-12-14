@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: filling_balance
+    description: "the baalance in the fillings."
+    columns:
+      - name: shipment_id
+        description: The jaffle's SKU.
+        data_tests:
+          - unique
+          - not_null

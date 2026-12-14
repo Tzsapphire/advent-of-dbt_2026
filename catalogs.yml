@@ -1,0 +1,9 @@
+catalogs:
+  - name: vieux_port
+    type: iceberg_rest
+    table_format: iceberg
+    config:
+      duckdb:
+        endpoint: http://localhost:8181/catalog
+        warehouse: vieux_port
+        authorization_type: none
