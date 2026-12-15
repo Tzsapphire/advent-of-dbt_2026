@@ -43,3 +43,93 @@ When you're done with containers altogether, stop your container tool too: colim
 ## License
 
 [Apache 2.0](LICENSE)
+
+
+# Advent of dbt – Day [10]: [Apache Icebergs, catalogs.yml]
+
+## 🎯 Challenge Overview
+We explore working with Apache Iceberg and catalogs in dbt v2.
+
+The challenge focuses on connecting an external Iceberg lake to the jaffle project using catalogs.yml, reading data from the catalog, and publishing a dbt model back into the lake.
+
+Through this exercise, I worked with an Iceberg REST catalog using DuckDB and Lakekeeper, explored how to query external tables using 'dbt show', and built a model to compare the portions shipped from Marseille with the items sold in Philly.
+In summary: 
+1. Connect: Attach an Iceberg catalog using catalogs.yml.
+2. Read: Query existing Iceberg tables from dbt.
+3. Write: Publish a dbt model into the catalog using catalog_name.
+
+Iceberg is an open table format: each table is a set of data files plus metadata files, in object storage. A catalog keeps the list of tables and points to each table's latest metadata, so every engine reading the catalog (DuckDB, Snowflake, Databricks, Spark...) sees the same tables.
+
+## 🧩 Part 1
+**Task:** Create catalogs.yml with one catalog called vieux_port: an Iceberg REST catalog (Lakekeeper speaks the Iceberg REST protocol) whose DuckDB settings point at the lake. The catalog's address is http://localhost:8181/catalog, and the warehouse is vieux_port. The pop-up lake has no login, so tell DuckDB not to send one.
+
+Hint was already given for the yml file 
+
+**Approach:** How I approached the problem.
+Start up the lakehouse warehouse container : docker compose -f lake/docker-compose.yml up load
+create catalog yml
+use to look around whats contained: dbt show --inline "select table_schema, table_name from information_schema.tables where table_catalog = 'vieux_port'"
+![vieux_port_catalog](image1.png)
+
+**Crumb:** how many portions of filling Marseille shipped to Philly in December 2025, all fillings together.
+
+**Solution:** 
+Using dbt show --inline command to query the catalog (we need to find the sum of all the portions sent in the month december)
+```
+dbt show --inline "select sum(portions) from vieux_port.marseille.shipments where shipped_on >= date '2025-12-01' and shipped_on <= date '2025-12-31'"
+```
+## new files changed/created
+- 'advent-of-dbt/catalogs.yml' – configuration to point to the lakekeeper warehouse catalog
+
+
+## 🧩 Part 2
+**Task:** What was I required to solve?
+We write a table/model back to the lake. Create a new model containing one row per month and filling, that shows the - portions shipped, - the items sold and - the portions left, and publish it into the lake, next to other tables. 
+
+
+**Approach:** How I approached the problem.
+To get the portions shipped, you would need the source table shipments from the Iceberg lake join with the oven_fillings (which counts the fillings per month) table already present in our duckdb
+and write the model into our lakehouse. 
+We need to creaate  the source definition and staging model for the shipments data to ensure lineage clarity. Then create a marts models to join the two dataset and calculate the remaining portions.
+
+new models created : 
+- models/staging/_marseille__sources.yml
+- models/staging/stg_shipments.sql ; models/staging/stg_shipments.yml.yml
+- models/marts/filling_balance.sql ; models/marts/filling_balance.yml : shipped to te catalog
+
+**Crumb:** [Found result]
+ over the whole season, how many more items Philly sold than Marseille shipped, counting only the months and fillings where it sold more.
+
+**solution:** 
+The filling_balance model uses the catalog_name configuration to publish the resulting table into the vieux_port catalog, under the philly namespace.
+
+To inspect the resulting table:
+```
+dbt show --inline "select * from vieux_port.philly.filling_balance order by portions_left"
+```
+To calculate the excess sales across the season:
+ ```
+dbt show --inline "select sum(abs(portions_left)) as excess_sales from vieux
+_port.philly.filling_balance where portions_left < 0"
+```
+Total = 49
+## 💡 Key Learnings
+- Learned how to connect an external Apache Iceberg catalog to dbt using catalogs.yml.
+- Understood how dbt can read external Iceberg tables using DuckDB and dbt show.
+- Learned how to publish dbt models directly into an external catalog using catalog_name.
+- Understood how Iceberg catalogs enable different data platforms and engines to access shared tables without copying data between them.
+
+
+## ▶️ Running the Solution
+
+```bash
+### install dependencies
+dbt deps
+### start the local iceberg lake
+docker compose -f lake/docker-compose.yml up load
+### build the models
+dbt build
+```
+
+**Status:** ✅ Completed
+
