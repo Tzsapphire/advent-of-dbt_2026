@@ -9,6 +9,7 @@ dahtah as (
 
 select
     line_number,
-    try_cast(amount as integer) as amount
+    -- try_cast(amount as integer) as amount
+    cast(case amount when 'une' then '1' else amount end as integer) as amount
 
 from dahtah
