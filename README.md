@@ -33,20 +33,20 @@ Daily solutions are developed independently to allow readers explore individual 
 
 ## 📅 Challenge Progress
 
-| Day | Date | Status | solution |
-|---|---|---|---|
-| 01 | December 1 |  completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-1) | 
-| 02 | December 2 |  completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-02) |
-| 03 | December 3 | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-03) |
-| 04 | December 4 | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-04) |
-| 05 | December 7 | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-05) |
-| 06 | December 8 | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-06) |
-| 07 | December 9 | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-07) |
-| 08 | December 10 | completed| [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-08) |
-| 09 | December 11 | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-09) |
-| 10 | December 14 | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-10) |
-| 11 | December 15 | ⬜ Pending | [View solution]() |
-| 12 | December 16 | ⬜ Pending | [View solution]() |
+| Day | Date | Topic | Status | solution |
+|---|---|---|---|---|
+| 01 | December 1 | dbt build, static analysis | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-1) | 
+| 02 | December 2 | dbt format, dbt lint |  completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-02) |
+| 03 | December 3 | unit tests, --batch-tests | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-03) |
+| 04 | December 4 | info schema, column lineage, docs v2  | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-04) |
+| 05 | December 7 | dbt check, checks/  | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-05) |
+| 06 | December 8 | dbt project evaluator    | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-06) |
+| 07 | December 9 | semantic layer, MetricFlow  | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-07) |
+| 08 | December 10 | dbt charts, exposures  | completed| [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-08) |
+| 09 | December 11 | OpenTelemetry, traces  | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-09) |
+| 10 | December 14 | Iceberg, catalogs.yml  | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-10) |
+| 11 | December 15 |  | ⬜ Pending | [View solution]() |
+| 12 | December 16 |  | ⬜ Pending | [View solution]() |
 
 ## README to capture:
 - What: The concept introduced.
