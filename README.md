@@ -67,6 +67,7 @@ Daily solutions are developed independently to allow readers explore individual 
 ### what we did
 
 | Day |	Story |	What you did |	Feature |
+|---|---|---|---|
 | 1 |	The Note in the Toastie Iron |	Built the whole project with one command, and caught a typo before any query ran |	dbt build, static analysis |
 | 2 |	The Intern's Recipes |	Gave the intern's models the shop's style, and fixed what the style rules found | dbt format, dbt lint |
 | 3 |	The Promo That Ended Early | Found an off-by-one bug that every data test missed, then made the tests faster | unit tests, --batch-tests |
