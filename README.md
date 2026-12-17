@@ -62,6 +62,25 @@ Daily solutions are developed independently to allow readers explore individual 
 - [dbt Documentation](https://docs.getdbt.com/)
 - [DuckDB Documentation](https://duckdb.org/docs/)
 
+
+## Twelve days of dbt: 
+### what we did
+
+| Day |	Story |	What you did |	Feature |
+| 1 |	The Note in the Toastie Iron |	Built the whole project with one command, and caught a typo before any query ran |	dbt build, static analysis |
+| 2 |	The Intern's Recipes |	Gave the intern's models the shop's style, and fixed what the style rules found | dbt format, dbt lint |
+| 3 |	The Promo That Ended Early | Found an off-by-one bug that every data test missed, then made the tests faster | unit tests, --batch-tests |
+| 4 |	Follow the Filling Home |	Asked the project about itself, and followed a column back to where it comes from |	information schema, column lineage |
+| 5 |	Greisse Checks the Place |	Turned the shop's rules into checks that stop a build before it starts |	dbt check |
+| 6 |	The Guild Rulebook |	Ran a whole rulebook of best practices, ruled out what didn't fit, fixed the rest | dbt-project-evaluator |
+| 7 |	Metrics for a Golden Day |	Defined metrics once and queried them by name, including a week-over-week rise |	semantic layer, MetricFlow |
+| 8 |	A Chart for the Shop Window |	Built a dashboard as code, and put it in the lineage as an exposure |	dbt charts, exposures |
+| 9 |	Tracing the Ovens of Le Panier |	Recorded a build as OpenTelemetry traces, and found the slow model |OpenTelemetry |
+| 10 |	An Iceberg Lake by the Vieux-Port |	Read from an Iceberg catalog, and published a table back to it |	Iceberg, catalogs.yml |
+| 11 |	A Contract Between Two Halves |	Shared a model between two owners with a promise, then changed it without breaking anyone |	groups, access, contracts, versions |
+| 12 |	The Last Crumb: Only What Changed |	Built only what changed, found a change nobody mentioned, and recovered from a failure |	state selection, dbt retry |
+
+
 ## Acknowledgements
 
 Thanks to dbt Labs for organising this challenge and providing an opportunity to learn and experiment with dbt v2.
