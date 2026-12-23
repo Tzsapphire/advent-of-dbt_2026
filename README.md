@@ -46,7 +46,7 @@ Daily solutions are developed independently to allow readers explore individual 
 | 09 | December 11 | OpenTelemetry, traces  | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-09) |
 | 10 | December 14 | Iceberg, catalogs.yml  | completed | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-10) |
 | 11 | December 15 | groups, model access, contracts, versions | ⬜ Pending | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-11) |
-| 12 | December 16 |  | ⬜ Pending | [View solution]() |
+| 12 | December 16 |  | ⬜ Pending | [View solution](https://github.com/Tzsapphire/advent-of-dbt_2026/tree/day-12) |
 
 ## README to capture:
 - What: The concept introduced.
