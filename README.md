@@ -43,11 +43,11 @@ You compared the project with a saved manifest and selected only what changed. A
 When the build failed, you fixed the one model and ran dbt retry, which picked up from the failure instead of starting again. Then the whole project passed the gate, the rulebook and every test, without rebuilding anything: twelve days of features, all green.
 
 ### Go further
-The sub-selectors are for understanding a change, for example to list the models whose logic changed so you can check their data before a review. To decide what to build, in CI and in jobs, keep state:modified: it covers every kind of change, and a sub-selector on its own would skip some. Try it with El-hayass's version change: both versions of recipe_dahtah are in state:modified, but in none of .body, .configs, .macros, .relation or .contract.
-Change a seed, say a line of seeds/philly/philly_cawd.csv, and list state:modified+ again: a seed change reaches every model built on it.
-dbt retry only repeats the last run. To choose for yourself, the result: selector reads the results of a previous run: dbt build --select result:error+ result:skipped+ --state target builds what failed or was skipped last time, and what's downstream of it.
-Run dbt lint on the whole project, as on day 2. Which findings would you fix, and which rules would the shop rule out?
-Save tonight's state for tomorrow: dbt parse --target-path tonight writes the manifest that the next --state can compare with.
+- The sub-selectors are for understanding a change, for example to list the models whose logic changed so you can check their data before a review. To decide what to build, in CI and in jobs, keep state:modified: it covers every kind of change, and a sub-selector on its own would skip some. Try it with El-hayass's version change: both versions of recipe_dahtah are in state:modified, but in none of .body, .configs, .macros, .relation or .contract.
+- Change a seed, say a line of seeds/philly/philly_cawd.csv, and list state:modified+ again: a seed change reaches every model built on it.
+- dbt retry only repeats the last run. To choose for yourself, the result: selector reads the results of a previous run: dbt build --select result:error+ result:skipped+ --state target builds what failed or was skipped last time, and what's downstream of it.
+- Run dbt lint on the whole project, as on day 2. Which findings would you fix, and which rules would the shop rule out?
+- Save tonight's state for tomorrow: dbt parse --target-path tonight writes the manifest that the next --state can compare with.
 
 ## License
 
